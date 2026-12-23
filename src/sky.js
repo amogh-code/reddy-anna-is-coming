@@ -38,14 +38,14 @@ const CLOUD = `in vec2 uv;out vec4 o;
 #include <cloudmap>
 uniform sampler3D tN3;uniform sampler2D tAtm;uniform float uMie;uniform float uStorm;
 const float B=1500.,H=1250.;
-float den(vec3 p,float lod){float h=sat((p.y-B)/H);float c=cloudAmt(p.xz);if(c<=0.)return 0.;
- float prof=smoothstep(0.,.10,h)*smoothstep(1.,.35+.4*uStorm,h);vec3 q=vec3(p.x+cloudO.x,p.y,p.z+cloudO.y);vec4 n=textureLod(tN3,q/6400.,lod);
+float den(vec3 p,float lod){float h=sat((p.y-B)/H);vec4 wv=textureLod(tN3,vec3(p.x+cloudO.x,p.y*1.3,p.z+cloudO.y)/4700.,1.);float c=cloudAmt(p.xz+(wv.rg-.55)*vec2(1700.,-1700.)*(.25+h));if(c<=0.)return 0.;c*=1.-.42*h*h*(1.-uStorm*.7);
+ float prof=smoothstep(0.,.10,h)*smoothstep(1.,.35+.4*uStorm,h);vec3 q=vec3(p.x+cloudO.x,p.y,p.z+cloudO.y);vec4 n=textureLod(tN3,q*vec3(1.,1.5,1.)/3900.,lod);
  float b=n.r*.75+n.g*.25;float d=sat((b*prof-(1.-c*.92))/(max(c*.92,.05)));if(d<=0.)return 0.;
- vec4 m=textureLod(tN3,q/1370.+vec3(0,TIME*.002,0),lod);d=sat(d-(m.b*.6+m.g*.4)*.26*(1.-d));return d*(.35+h*.9);}
+ vec4 m=textureLod(tN3,q/1050.+vec3(0,TIME*.002,0),lod);d=sat(d-(m.b*.55+m.g*.45)*.36*(1.-d));return d*(.35+h*.9);}
 float hg(float c,float g){return .0795775*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5);}
 void main(){vec3 d=domeDir(uv);o=vec4(0.,0.,0.,1.);if(d.y<.006)return;
  float R=Re;vec3 e=vec3(0.,Re,0.);float t0=sph(e,d,Re+B).y,t1=sph(e,d,Re+B+H).y;if(t0>70000.)return;
- vec3 cp=vec3(camW().x,0.,camW().z);const int N=40;float dt=(min(t1,t0+9000.)-t0)/float(N),t=t0+dt*fract(ign(gl_FragCoord.xy)+.618*mod(jit.z,16.));
+ vec3 cp=vec3(camW().x,0.,camW().z);const int N=56;float dt=(min(t1,t0+8000.)-t0)/float(N),t=t0+dt*fract(ign(gl_FragCoord.xy)+.618*mod(jit.z,16.));
  float c=dot(d,sunD.xyz);float ph=mix(hg(c,.72),hg(c,-.18),.38)+.35*hg(c,.93);
  vec3 sc=sunC.rgb*(sunD.w>.5?1.:.6);vec3 amb=textureLod(tAtm,vec2(.25,.93),0.).rgb*.55+textureLod(tAtm,vec2(.75,.55),0.).rgb*.45;amb+=vec3(.05,.032,.018)*NIGHT*misc.y*.35;
  vec3 L=vec3(0.);float T=1.,first=-1.;

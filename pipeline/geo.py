@@ -1,5 +1,5 @@
 """Shared world frame: metres east (x) and south (z) of central Bengaluru."""
-import math, numpy as np
+import math, os, numpy as np
 LAT0, LON0 = 12.9716, 77.5946
 _p = math.radians(LAT0)
 MLAT = 111132.92 - 559.82*math.cos(2*_p) + 1.175*math.cos(4*_p) - 0.0023*math.cos(6*_p)

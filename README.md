@@ -36,6 +36,7 @@ Build: `node build.mjs --min` (needs esbuild).
 - Building heights: Google Open Buildings 2.5D Temporal (CC BY 4.0)
 - Tree canopy height: Meta and World Resources Institute (CC BY 4.0)
 - Terrain: Mapzen terrain tiles on AWS Open Data
+- People: Microsoft Rocketbox avatars (MIT), re-dressed and re-rigged for this game
 - Surface textures: Poly Haven (CC0)
 - Fonts: Baloo Tamma 2, Anton (SIL Open Font License)
 - Voices: svara-tts-v1 (Apache-2.0)

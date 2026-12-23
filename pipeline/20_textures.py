@@ -1,5 +1,5 @@
 """Pack Poly Haven (CC0) surfaces into three sheets of 4 x 3 tiles: colour, normal, and (roughness, occlusion, height)."""
-import numpy as np
+import os, numpy as np
 from PIL import Image
 P=os.environ.get('POLYHAVEN','polyhaven/'); S=512; O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../public/tex/')
 L=[('asphalt_02',.40),('concrete_floor_worn_001',.56),('red_dirt_mud_01',.47),('leafy_grass',.44),('interlocking_concrete_pavers',.50),('plastered_wall_04',.80),('large_grey_tiles',.56),('red_brick_03',.45),('floor_tiles_02',.6),('worn_asphalt',.3),('dry_decay_leaves',.42),('rusty_metal_02',.5)]
