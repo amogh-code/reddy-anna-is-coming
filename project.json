@@ -1,0 +1,30 @@
+{
+  "title": "Reddy Anna Is Coming",
+  "words": "Auto comedy",
+  "what": ["A 3D comedy driving game set in the real Bengaluru, where you drive an auto and Reddy Anna is always five minutes away.", "Every street and building comes from open map data: 1.46 million buildings, 3.1 million trees, flyovers, potholes and all. Seven short stories run through it, from the first fare of the day to a gang war that ends in by-two coffee."],
+  "pictures": [
+    { "src": "shots/cover.jpg", "say": "Honk to start" },
+    { "src": "shots/rain.jpg", "say": "Two minutes of rain" },
+    { "src": "shots/roofs.jpg", "say": "Real rooftops" },
+    { "src": "shots/haggle.jpg", "say": "Meter or double" },
+    { "src": "shots/scene.jpg", "say": "The gang war" }
+  ],
+  "use": ["Honk.", "Drive with W A S D and stop beside whoever is waving.", "Haggle with 1 2 3 4, then follow the yellow arrows.", "Press P for live city charts, R for the radio, M for the map."],
+  "built": ["Open map data is cooked into 6,741 small tiles, so only the streets around you are downloaded.", "The renderer was written from scratch for this game: sunlight, moving clouds, wet roads that reflect, lit windows with rooms behind them, and trees grown by code.", "Traffic follows the real road network. Bikes and autos squeeze into gaps, and everyone honks when stuck.", "Footprints traced from the sky often sat on the street, so the pipeline cut the street out of 243,500 of them."],
+  "stack": [
+    { "name": "WebGL2", "why": "draws the whole city in the browser" },
+    { "name": "JavaScript", "why": "game, traffic, physics and sound, with no game engine" },
+    { "name": "Web Workers", "why": "build streets in the background while you drive" },
+    { "name": "Web Audio", "why": "engine, horns, rain and two original tunes, all made live" },
+    { "name": "Python", "why": "turns map data into city tiles" },
+    { "name": "svara-tts", "why": "speaks every line with synthetic voices" }
+  ],
+  "research": [
+    { "text": "Building outlines and roads for the whole city.", "source": "Overture Maps Foundation", "url": "https://overturemaps.org/" },
+    { "text": "Building heights measured from satellite images set how tall each building stands.", "source": "Google Open Buildings 2.5D Temporal", "url": "https://sites.research.google/gr/open-buildings/temporal/" },
+    { "text": "A canopy height map decides where trees stand and how tall they are.", "source": "Meta and World Resources Institute, Global Canopy Height", "url": "https://registry.opendata.aws/dataforgood-fb-forests/" },
+    { "text": "Rush hour in the game follows the city's measured peaks. In 2025 the evening rush averaged about 13 km/h.", "source": "TomTom Traffic Index, Bengaluru", "url": "https://www.tomtom.com/traffic-index/bengaluru-traffic/" }
+  ],
+  "limits": ["Shops, signs and paint are invented. Only shapes, heights, roads and trees come from data.", "Traffic is simulated. The jam chart shows a typical day, not this minute.", "It needs a computer with a decent graphics chip."],
+  "know": ["Every street and building you drove past is really there.", "At 6 pm Bengaluru moves at 13 km/h. A bicycle wins.", "By-two is one coffee in two cups. Order it."]
+}

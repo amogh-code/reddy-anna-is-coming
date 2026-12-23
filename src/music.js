@@ -1,0 +1,18 @@
+// Two original tunes, played by code: a radio dance number in 6/8 and the walk-in theme for Anna.
+const N = m => 440 * Math.pow(2, (m - 69) / 12);
+export class Music {
+  constructor(au) { this.au = au; this.k = null; }
+  play(k) { this.stop(); if (!this.au.on) return; const c = this.au.c; this.k = k; this.g = c.createGain(); this.g.gain.value = 0; this.g.gain.setTargetAtTime(k === 'anna' ? .55 : .30, c.currentTime, .05); this.g.connect(k === 'anna' ? this.au.m : this.au.fx); this.i = 0; this.t = c.currentTime + .06; this.id = setInterval(() => this.tick(), 60); this.tick(); }
+  stop(f = .25) { if (!this.k) return; clearInterval(this.id); this.k = null; const g = this.g; g.gain.setTargetAtTime(0, this.au.c.currentTime, f / 3); setTimeout(() => g.disconnect(), f * 1000 + 300); }
+  tick() { const c = this.au.c; while (this.t < c.currentTime + .25) { this[this.k](this.i, this.t); this.t += this.k === 'anna' ? .148 : .118; this.i++; } }
+  env(g, t, a, v, d) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0008, t + a + d); }
+  drum(t, f, v, d = .22, b = .5) { const c = this.au.c, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + .05); this.env(g, t, .002, v, d); o.connect(g).connect(this.g); o.start(t); o.stop(t + d + .1); this.hiss(t, f * 9, v * b, .05); }
+  hiss(t, f, v, d) { const c = this.au.c, s = c.createBufferSource(), h = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.au.noise; h.type = 'bandpass'; h.frequency.value = f; h.Q.value = .9; this.env(g, t, .001, v, d); s.connect(h).connect(g).connect(this.g); s.start(t, Math.random() * 2, d + .1); }
+  reed(t, m, d, v, w = 'sawtooth', br = 5) { const c = this.au.c, g = c.createGain(), l = c.createBiquadFilter(); l.type = 'lowpass'; l.Q.value = 2; l.frequency.setValueAtTime(N(m) * 1.5, t); l.frequency.linearRampToValueAtTime(N(m) * br, t + .05); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .03); g.gain.setValueAtTime(v, t + d * .7); g.gain.linearRampToValueAtTime(0, t + d); for (const q of [-6, 6]) { const o = c.createOscillator(); o.type = w; o.detune.value = q; o.frequency.setValueAtTime(N(m) * .965, t); o.frequency.exponentialRampToValueAtTime(N(m), t + .06); o.connect(l); o.start(t); o.stop(t + d + .05); } l.connect(g).connect(this.g); }
+  radio(i, t) { // dance beat, Mohanam scale
+    const b = i % 12, bar = Math.floor(i / 12) % 8; if (b === 0 || b === 6 || b === 9) this.drum(t, 72, .8); if (b === 3 || b === 8 || b === 11) this.drum(t, 190, .42, .12); this.hiss(t, 7000, b % 3 ? .05 : .11, .04); const S = [62, 64, 66, 69, 71, 74, 76, 78, 81], L = [[4, , 5, , 4, 3, 2, , , 3, , ,], [4, , 5, , 7, 5, 4, , , 3, 4, ,], [5, , , 4, 3, , 2, , 1, 0, , ,], [2, , 3, 4, , 3, 2, , , , , ,]][bar % 4][b]; if (L !== undefined) this.reed(t, S[L] + (bar > 3 ? 12 : 0), .2, .16, 'sawtooth', 4); if (b % 6 === 0) this.reed(t, [38, 38, 43, 45][bar % 4], .3, .34, 'triangle', 6); if (b === 4 || b === 10) for (const q of [50, 54, 57]) this.reed(t, q + [0, 0, 5, 7][bar % 4], .08, .05, 'square', 3);
+  }
+  anna(i, t) { // slow-motion entry: big drums, low brass, a threat that never arrives
+    const b = i % 16; if ([0, 3, 6, 8, 11, 14].includes(b)) this.drum(t, 52, 1.2, .5, .8); if (b === 4 || b === 12) { this.drum(t, 120, .9, .3, 1.4); this.hiss(t, 1800, .5, .25); } if (b % 2) this.drum(t, 210, .25, .08); const R = { 0: 45, 3: 45, 6: 48, 8: 50, 11: 48, 14: 45 }, R2 = { 0: 45, 3: 45, 6: 52, 8: 51, 11: 50, 14: 48 }, m = (i % 32 < 16 ? R : R2)[b]; if (m) for (const q of [m - 12, m, m + 7]) this.reed(t, q, .3, .22, 'sawtooth', 7); if (i > 31 && b === 0) this.reed(t, 81, 1.4, .10, 'square', 3);
+  }
+}
