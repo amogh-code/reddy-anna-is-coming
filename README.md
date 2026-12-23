@@ -42,3 +42,7 @@ Build: `node build.mjs --min` (needs esbuild).
 - Voices: svara-tts-v1 (Apache-2.0)
 - Live weather and air: Open-Meteo (CC BY 4.0). Rupee rate: Frankfurter. Bitcoin: CoinGecko
 - Congestion by hour is a typical day, shaped on TomTom Traffic Index 2025. It is not live.
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.

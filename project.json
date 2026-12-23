@@ -1,6 +1,7 @@
 {
   "title": "Reddy Anna Is Coming",
   "words": "Auto comedy",
+  "play": "play.html",
   "what": ["A 3D comedy driving game set in the real Bengaluru, where you drive an auto and Reddy Anna is always five minutes away.", "Every street and building comes from open map data: 1.46 million buildings, 3.1 million trees, flyovers, potholes and all. Seven short stories run through it, from the first fare of the day to a gang war that ends in by-two coffee."],
   "pictures": [
     { "src": "shots/cover.jpg", "say": "Honk to start" },
