@@ -19,7 +19,7 @@ for i, l in enumerate(L):
     parts.append(cur); W = []; R = []
     for j, q in enumerate(parts):
         n = len(q.split()); bp = None
-        for seed in (11, 29):
+        for seed in map(int, os.environ.get('SEEDS', '11,29').split(',')):
             r = T.gen(v, q + (f' <{l["e"]}>' if l['e'] else ''), temp=.62, top_p=.88, rep=1.12, seed=seed + i, maxs=n * .55 + 1.6)
             if r is None: continue
             w = r[0]; on = np.where(np.convolve(np.abs(w), np.ones(480) / 480, 'same') > .012)[0]
