@@ -47,7 +47,7 @@ export class Me {
   line(k) { if (k !== 'walk') return ME[k][0]; if (!this.deck.length) { const f = this.first ? ME.walk.slice() : ME.walk.slice(3); if (this.first) f.sort(() => Math.random() - .5); else { f.sort(() => Math.random() - .5); f.unshift(...ME.walk.slice(0, 3)); } this.first = 1; this.deck = f; } return this.deck.shift(); }
   say(k) { const g = this.g; if (g.talk || g.barking || g.hag) return false; this.mine = 1; g.bark(this.line(k)); return true; }
   show(mode, x, z, yaw, o = {}) { const w = this.a.w; Object.assign(this, { on: true, mode, x, z, yaw, y: w.ground(x, z, w.ter.at(x, z) + .6), age: 0, said: 0, hop: 0, sh: 0, v: 0, car: null, dance: 0, behind: 0, off: -.4 }, o); }
-  hide(s = 25) { this.on = false; this.mode = ''; this.next = this.quick ? 1 : s + Math.random() * 30; }
+  hide(s = 20, r = 25) { this.on = false; this.mode = ''; this.next = this.quick ? 1 : s + Math.random() * r; }
   appear() { // somewhere ahead, doing something
     const a = this.a.a, g = this.g, fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw), q = this.n++ % 4; if (q === 2) { const c = this.a.tr.v.filter(v => { const dx = v.x - a.x, dz = v.z - a.z, f = dx * fx + dz * fz; return ROOF[v.k] && v.k !== 'auto' && f > 12 && f < 85 && Math.abs(dx * -fz + dz * fx) < 14; }).sort((p, r) => (r.k === 'bus') - (p.k === 'bus'))[0]; if (c) return this.show('roof', c.x, c.z, c.yaw, { car: c }); }
     let p, D = 28 + Math.max(0, a.v) * 2.2; for (let i = 0; i < 9; i++, D += 3) { p = g.ahead(D); if (!this.block(p[0], p[1], 5.5)) break; } if (!p[5] || Math.hypot(p[0] - a.x, p[1] - a.z) > 95) return this.next = 3; { const l = Math.hypot(p[3] - p[0], p[4] - p[1]) || 1, k = .8 / l; p[0] += (p[3] - p[0]) * k; p[1] += (p[4] - p[1]) * k; } // on the tarmac, like everybody else
