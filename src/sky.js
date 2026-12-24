@@ -63,7 +63,8 @@ const COMP = `in vec2 uv;out vec4 o;
 #include <util>
 #include <dome>
 uniform sampler2D tAtm,tCA,tCB;uniform float uMix;
-void main(){vec4 a=textureLod(tAtm,uv,0.),c=mix(textureLod(tCA,uv,0.),textureLod(tCB,uv,0.),uMix);o=vec4(a.rgb*c.a+c.rgb,c.a*a.a);}`;
+vec4 cl(vec2 p){return mix(textureLod(tCA,p,0.),textureLod(tCB,p,0.),uMix);}
+void main(){vec2 e=.75/vec2(textureSize(tCA,0));vec4 a=textureLod(tAtm,uv,0.),c=cl(uv)*.28;for(int i=0;i<4;i++){vec2 d=vec2(i&1,i>>1)*2.-1.;c+=cl(uv+d*e)*.13+cl(uv+vec2(d.x,-d.y).yx*vec2(i<2?1.9:0.,i<2?0.:1.9)*e)*.05;}o=vec4(a.rgb*c.a+c.rgb,c.a*a.a);}`;
 
 // Octahedral map of what a surface sees: dome above, average city below.
 const ENV = `in vec2 uv;out vec4 o;

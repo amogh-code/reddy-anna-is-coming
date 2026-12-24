@@ -2,7 +2,7 @@
 # Needs llama-cpp-python built for this processor (CMAKE_ARGS="-DGGML_NATIVE=ON"). Usage: python 31_voices_fast.py lines.json out_dir [slots]
 import sys, os, re, json, time, subprocess, ctypes, numpy as np, onnxruntime as ort, soundfile as sf, llama_cpp as lc
 CAST = {'anna': ('Kannada (Male)', -3.2, .94), 'chintu': ('English (Male)', 3.6, 1.06), 'rocky': ('Hindi (Male)', 1.2, 1.05), 'aunty': ('Kannada (Female)', -.6, 1.05), 'cop': ('Telugu (Male)', -1.6, .98), 'techie': ('English (Male)', .4, 1.02),
-  'nagesh': ('Tamil (Male)', 1.0, 1.08), 'manja': ('Kannada (Male)', 1.4, 1.05), 'p1': ('English (Female)', 0, 1.02), 'p2': ('Hindi (Male)', -.4, 1.0), 'p3': ('Malayalam (Male)', .8, 1.0), 'rj': ('English (Female)', 1.2, 1.1)}  # voice, semitones, tempo
+  'nagesh': ('Tamil (Male)', 1.0, 1.08), 'manja': ('Kannada (Male)', 1.4, 1.05), 'p1': ('English (Female)', 0, 1.02), 'p2': ('Hindi (Male)', -.4, 1.0), 'p3': ('Malayalam (Male)', .8, 1.0), 'rj': ('English (Female)', 1.2, 1.1), 'me': ('English (Male)', -1.5, 1.06)}  # voice, semitones, tempo
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; SL = int(sys.argv[3]) if len(sys.argv) > 3 else 8; SEEDS = [int(s) for s in os.environ.get('SEEDS', '11,29').split(',')]
 A, STOP, TEMP, TOPP, REP = 128266, 128258, .62, .88, 1.12; os.makedirs('wav', exist_ok=True)
 def split(t):

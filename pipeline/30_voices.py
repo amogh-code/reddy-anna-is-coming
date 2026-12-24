@@ -5,7 +5,7 @@ sys.path.insert(0, os.getcwd())
 from svara import TTS
 CAST = {  # voice, semitones, tempo
   'anna': ('Kannada (Male)', -3.2, .94), 'chintu': ('English (Male)', 3.6, 1.06), 'rocky': ('Hindi (Male)', 1.2, 1.05), 'aunty': ('Kannada (Female)', -.6, 1.05), 'cop': ('Telugu (Male)', -1.6, .98), 'techie': ('English (Male)', .4, 1.02),
-  'nagesh': ('Tamil (Male)', 1.0, 1.08), 'manja': ('Kannada (Male)', 1.4, 1.05), 'p1': ('English (Female)', 0, 1.02), 'p2': ('Hindi (Male)', -.4, 1.0), 'p3': ('Malayalam (Male)', .8, 1.0), 'rj': ('English (Female)', 1.2, 1.1)}
+  'nagesh': ('Tamil (Male)', 1.0, 1.08), 'manja': ('Kannada (Male)', 1.4, 1.05), 'p1': ('English (Female)', 0, 1.02), 'p2': ('Hindi (Male)', -.4, 1.0), 'p3': ('Malayalam (Male)', .8, 1.0), 'rj': ('English (Female)', 1.2, 1.1), 'me': ('English (Male)', -1.5, 1.06)}
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; T = None; os.makedirs('wav', exist_ok=True)
 for i, l in enumerate(L):
     mp3 = f'{out}/{l["id"]}.mp3'
